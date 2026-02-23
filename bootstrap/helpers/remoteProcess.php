@@ -126,11 +126,16 @@ function instant_remote_process(Collection|array $command, Server $server, bool 
         $command = parseCommandsByLineForSudo(collect($command), $server);
     }
     $command_string = implode("\n", $command);
+
+    echo "timeout in function: {$timeout}\n";
+    echo "command: {$command_string}\n";
     $effectiveTimeout = $timeout ?? config('constants.ssh.command_timeout');
+    echo "effective timout: {$effectiveTimeout}\n";
 
     return \App\Helpers\SshRetryHandler::retry(
         function () use ($server, $command_string, $effectiveTimeout, $disableMultiplexing) {
             $sshCommand = SshMultiplexingHelper::generateSshCommand($server, $command_string, $disableMultiplexing);
+            echo "sshcom: {$sshCommand}";
             $process = Process::timeout($effectiveTimeout)->run($sshCommand);
 
             $output = trim($process->output());

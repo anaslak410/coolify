@@ -165,7 +165,8 @@ class SshMultiplexingHelper
         $timeout = config('constants.ssh.command_timeout');
         $muxPersistTime = config('constants.ssh.mux_persist_time');
 
-        $ssh_command = "timeout $timeout ssh ";
+        // $ssh_command = "timeout $timeout ssh ";
+        $ssh_command = "ssh ";
 
         $multiplexingSuccessful = false;
         if (! $disableMultiplexing && self::isMultiplexingEnabled()) {
